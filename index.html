@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DogVibe - Matchmaking for Pets</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Screen 1: Splash -->
+        <section id="screen-splash" class="screen active">
+            <div class="splash-background">
+                <div class="glow-circle"></div>
+                <div class="pulse-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+            </div>
+
+            <div class="floating-avatars">
+                <!-- Avatars will be injected here -->
+                <div class="avatar-center"></div>
+                <div class="avatar-sm pos-1"></div>
+                <div class="avatar-sm pos-2"></div>
+                <div class="avatar-sm pos-3"></div>
+                <div class="avatar-sm pos-4"></div>
+            </div>
+
+            <div class="splash-content">
+                <h1>Meet dogs who match<br>your vibe today</h1>
+                <p>Discover meaningful connections with dogs who truly understand your playstyle and interests today.
+                </p>
+                <button class="btn-primary" onclick="navigateTo('screen-discover')">Get Started</button>
+                <div class="login-link">
+                    Already have an account? <span>Sign Up</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Discover -->
+        <section id="screen-discover" class="screen hidden">
+            <header class="app-header">
+                <div class="user-profile">
+                    <img src="assets/golden_retriever_profile_1772191807265.png" alt="User" class="avatar-mini"
+                        id="my-avatar">
+                    <div class="location-info">
+                        <span class="label">Location</span>
+                        <span class="value">New York City</span>
+                    </div>
+                </div>
+                <button class="btn-icon"><i class="fa-solid fa-bars-staggered"></i></button>
+            </header>
+
+            <div class="stories-row">
+                <div class="story-item add-story">
+                    <div class="story-ring add">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <span>Add</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-ring">
+                        <div class="story-image"
+                            style="background-image: url('assets/beagle_avatar_1772191945666.png')"></div>
+                    </div>
+                    <span>Max</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-ring">
+                        <div class="story-image"
+                            style="background-image: url('assets/dalmatian_avatar_1772191863297.png')"></div>
+                    </div>
+                    <span>Spot</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-ring">
+                        <div class="story-image" style="background-image: url('assets/corgi_avatar_1772191825134.png')">
+                        </div>
+                    </div>
+                    <span>Bella</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-ring">
+                        <div class="story-image"
+                            style="background-image: url('assets/frenchie_avatar_1772191876713.png')"></div>
+                    </div>
+                    <span>Duke</span>
+                </div>
+            </div>
+
+            <main class="discover-main">
+                <div class="swipe-card" onclick="navigateTo('screen-profile')">
+                    <img src="assets/husky_avatar_1772191915236.png" alt="Match" class="card-image" id="match-image">
+                    <div class="card-overlay">
+                        <div class="distance-badge">3.6 km away</div>
+                        <button class="btn-icon-small absolute-right"><i
+                                class="fa-solid fa-ellipsis-vertical"></i></button>
+
+                        <div class="profile-summary">
+                            <h2>Buddy <i class="fa-solid fa-certificate verified-badge"></i></h2>
+                            <p>United States of America</p>
+                        </div>
+                    </div>
+                    <div class="match-percentage">
+                        <svg class="progress-ring" width="50" height="50">
+                            <circle class="progress-ring__circle" stroke="white" stroke-width="4" fill="transparent"
+                                r="20" cx="25" cy="25" />
+                            <circle class="progress-ring__circle-fg" stroke="#22c55e" stroke-width="4"
+                                fill="transparent" r="20" cx="25" cy="25" />
+                        </svg>
+                        <span class="match-text">90% Match</span>
+                    </div>
+                </div>
+
+                <div class="swipe-actions">
+                    <button class="btn-action dislike"><i class="fa-solid fa-xmark"></i></button>
+                    <button class="btn-action super-like"><i class="fa-solid fa-heart"></i></button>
+                    <button class="btn-action star"><i class="fa-solid fa-star"></i></button>
+                </div>
+            </main>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-compass"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-heart"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-comment-dots"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-user"></i></a>
+            </nav>
+        </section>
+
+        <!-- Screen 3: Profile Detail -->
+        <section id="screen-profile" class="screen hidden">
+            <header class="app-header transparent">
+                <div class="back-btn" onclick="navigateTo('screen-discover')">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </div>
+            </header>
+
+            <div class="profile-hero">
+                <img src="assets/husky_avatar_1772191915236.png" alt="Profile Hero" id="profile-hero-image">
+                <div class="hero-gradient"></div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-header">
+                    <h2>Buddy <i class="fa-solid fa-certificate verified-badge"></i></h2>
+                    <p class="location">United States of America</p>
+                </div>
+
+                <div class="section-block">
+                    <h3>About</h3>
+                    <p>Woof! I'm 3, into playing fetch 🎾, running in parks 🌳, and chill belly rubs 🐾. Let's connect
+                        and share some treats.</p>
+                </div>
+
+                <div class="section-block">
+                    <h3>Interested</h3>
+                    <div class="tags-container">
+                        <span class="tag">Fetch</span>
+                        <span class="tag">Parks</span>
+                        <span class="tag">Treats</span>
+                        <span class="tag">Swimming</span>
+                        <span class="tag">Belly Rubs</span>
+                        <span class="tag">Squeaky Toys</span>
+                        <span class="tag">Walks</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-compass"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-heart"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-comment-dots"></i></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-user"></i></a>
+            </nav>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
